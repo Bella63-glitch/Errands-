@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join RME Inner Circle</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FDF6F3;--surface:#fff;--ink:#211016;--mute:#6f6066;--line:#eadbd5;--accent:#7B1E3A}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14060b;--surface:#220d15;--ink:#f6ebe7;--mute:#b9a5ab;--line:#3d1b27;--accent:#ffc93c}}
+*{box-sizing:border-box;margin:0}body{font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:480px;margin:auto;padding:24px 16px 48px}h1{font-size:28px;font-weight:800;margin:26px 0 6px}.sub{color:var(--mute)}
+.card{aspect-ratio:1.586;max-width:380px;margin:0 auto;padding:22px;border-radius:20px;color:#f6e9ea;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 100% 0,#5a1429,#2a0812 55%,#17050a);border:1px solid rgba(255,201,60,.4);box-shadow:0 20px 40px rgba(42,8,18,.35)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%)}
+.card small{color:#d9b9c0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block}.ct{display:flex;justify-content:space-between;align-items:center}
+.lg{display:flex;align-items:center;gap:12px}.lg img{width:42px;height:42px;border-radius:10px}.wm b.gold{display:block;font-size:25px;font-weight:800;letter-spacing:.2em;line-height:1;background:linear-gradient(110deg,#f8e6a8,#d9a93f 40%,#f6dc8e 65%,#b98a2e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}.wm small{margin-top:5px;color:#e8d2a2;letter-spacing:.32em}.rule{height:1px;background:linear-gradient(90deg,rgba(255,201,60,.7),transparent);margin-bottom:10px}.chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f3d584,#b98a2e)}.nm{font-size:21px;font-weight:700;color:#fff;min-height:32px}.no{font-size:14px;letter-spacing:.14em;color:#ffd978}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}input{width:100%;padding:13px;margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#7B1E3A;color:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer}button:disabled{opacity:.6}
+#msg{margin-top:12px;font-weight:600;color:var(--accent)}small.h{display:block;color:var(--mute);margin:-8px 0 14px;font-size:13px}
+ol{padding-left:20px;color:var(--mute);margin-top:6px}li{margin-bottom:4px}a{color:var(--accent);font-weight:600}.foot{text-align:center;margin-top:18px;color:var(--mute)}
+</style></head><body><main>
+<div class="card" aria-hidden="true"><div class="ct"><span class="lg"><img src="/icon-192.png" alt="" onerror="this.remove()"><span class="wm"><b class="gold">RME</b><small>Inner Circle</small></span></span></div><div><div class="rule"></div><div class="nm" id="pn">Your name</div><div class="no">RME-IC-••••</div></div></div>
+<h1>Join RME Inner Circle</h1><p class="sub">KSh 5,000 a month. <a href="inner-circle-info.html">How membership works</a></p>
+<form id="f" class="panel">
+<label for="n">Full name</label><input id="n" name="full_name" autocomplete="name" required>
+<label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+<label for="p">Phone number</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
+<label for="l">Where do you live?</label><input id="l" name="location" autocomplete="street-address" required>
+<label for="w">Password</label><input id="w" name="password" type="password" minlength="6" autocomplete="new-password" required>
+<small class="h">Already use RME? Enter your existing email and password.</small>
+<button>Request membership</button><p id="msg" role="status"></p></form>
+<div class="panel"><b>What happens next</b><ol><li>We get in touch to agree what your membership covers.</li><li>Once your membership fee is confirmed, your account is activated.</li><li>You top up your wallet and start sending errands.</li></ol></div>
+<p class="foot">Already a member? <a href="login.html">Sign in</a></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg'),pn=document.getElementById('pn');
+document.getElementById('n').oninput=e=>pn.textContent=e.target.value||'Your name';
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending…';
+try{const db=supabase.createClient(CONFIG.S_URL,CONFIG.S_KEY);const{password,location:place,...v}=Object.fromEntries(new FormData(f));v.email=v.email.trim().toLowerCase();
+let{data,error}=await db.auth.signUp({email:v.email,password,options:{data:{type:'user',full_name:v.full_name,phone:v.phone,location:place,ic:true},emailRedirectTo:new URL('login.html?next=inner-circle.html',location.href).href}});
+if(error&&/password/i.test(error.message))throw new Error('Choose a stronger password, at least 6 characters.');
+const existing=!error&&data.user&&data.user.identities&&data.user.identities.length===0;
+if(!error&&!existing&&!data.session){msg.textContent='Check your email. We sent a confirmation link to '+v.email+'. Open it, sign in, and your membership request will be ready.';return}
+if(error||!data.session){const r=await db.auth.signInWithPassword({email:v.email,password});
+if(r.error){const m=(r.error.message||'').toLowerCase();throw new Error(m.includes('confirm')?'Please confirm your email first. Check your inbox (and spam) for our link, then send this form again.':(r.error.status===429||m.includes('rate'))?'Too many attempts. Please wait a few minutes and try again.':'We couldn’t sign you in. If you already have an RME account, use its existing password or reset it on the sign-in page. If you’re new, confirm your email first and then send this form again.')}data=r.data}
+const has=await db.from('users').select('id').eq('email',v.email).maybeSingle();
+if(!has.data){const u=await db.from('users').upsert([{id:data.user.id,...v,location:place}]);if(u.error)throw u.error}
+const m=await db.from('ic_members').insert(v);
+if(m.error&&m.error.code!=='23505')throw m.error;
+window.location.href='inner-circle.html';
+}catch(x){msg.textContent=/fetch|network/i.test(x.message||'')?'Can’t reach the server. Check your connection and try again.':x.message||'We couldn’t send your request. Please try again.';b.disabled=false}};
+</script></body></html>
